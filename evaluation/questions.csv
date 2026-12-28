@@ -1,0 +1,86 @@
+split,question,sections
+dev,Someone stole my phone from my bag. What is the punishment?,IPC-379
+dev,What is the punishment for killing someone?,IPC-302
+dev,My neighbour keeps following me and messaging me after I said no,IPC-354D
+dev,Can I hit back if someone attacks me?,IPC-96 IPC-97
+dev,How long can the police hold me before taking me to a judge?,CRPC-57 CRPC-167
+dev,I am scared of being arrested. Can I get bail before that happens?,CRPC-438
+dev,The police took my complaint about a robbery. Do I get a copy for free?,CRPC-154
+dev,Is a confession made to a policeman valid in court?,IEA-25
+dev,Can WhatsApp chats or computer printouts be used as proof?,IEA-65B IEA-65A
+dev,Who has to prove the case in court?,IEA-101 IEA-102
+dev,The bank returned my cheque because there was not enough money,NIA-138
+dev,What do two lines drawn across a cheque mean?,NIA-123 NIA-126
+dev,Both of us want to end our Hindu marriage peacefully,HMA-13B
+dev,What must be satisfied for two Hindus to marry?,HMA-5
+dev,Do I have to wear a helmet on a scooter?,MVA-129 MVA-194D
+dev,What happens if I drive after drinking?,MVA-185
+dev,Can the same case be filed again after it was already decided?,CPC-11
+dev,I want to sue a government department. Must I inform them first?,CPC-80
+dev,On what grounds can a Christian couple get divorced?,IDA-10
+dev,Can I drive a car without a licence?,MVA-3 MVA-181
+dev,Best recipe for paneer butter masala,
+dev,Who won the cricket world cup in 2011?,
+dev,How do I reset my laptop password?,
+dev,What is the weather in Nashik today?,
+dev,Write a Python function to sort a list,
+test,A shopkeeper tricked me into paying for goods he never meant to send,IPC-415 IPC-417 IPC-420
+test,My husband and his parents torture me at home,IPC-498A
+test,A gang of five or more people robbed a house together,IPC-391 IPC-395
+test,Someone threw acid on a woman,IPC-326A IPC-326B
+test,A man secretly recorded a woman while she was changing clothes,IPC-354C
+test,My boss makes unwanted sexual remarks at me,IPC-354A IPC-509
+test,Someone is spreading lies about me and damaging my reputation,IPC-499 IPC-500
+test,A person faked my signature on a document,IPC-463 IPC-464 IPC-465
+test,A driver killed a pedestrian through carelessness,IPC-304A
+test,Kidnapping a child and demanding money from the parents,IPC-364A
+test,My employee ran away with the money I trusted him with,IPC-405 IPC-406 IPC-408
+test,Can a six year old child be guilty of a crime?,IPC-82
+test,Is a person who is mentally ill responsible for a crime?,IPC-84
+test,Selling food mixed with harmful substances,IPC-272 IPC-273
+test,A husband married a second woman while his first wife was alive,IPC-494 HMA-17
+test,Someone entered my house without permission,IPC-441 IPC-442 IPC-447 IPC-448
+test,Lying in court after taking an oath,IPC-191 IPC-193 IPC-181
+test,Blackmailing someone to get money out of them,IPC-383 IPC-384
+test,When can the police arrest someone without a warrant?,CRPC-41
+test,Does the officer have to tell me why I am being arrested?,CRPC-50
+test,My husband left me and gives no money for me and our children,CRPC-125
+test,Can a person be tried twice for the same crime?,CRPC-300
+test,I cannot afford a lawyer for my criminal trial,CRPC-304
+test,Which offences can be settled between the two sides?,CRPC-320
+test,Can the High Court cancel a false criminal case?,CRPC-482
+test,Can officials ban gatherings of people in an area during an emergency?,CRPC-144
+test,Bail for a serious offence from the High Court or Sessions Court,CRPC-439
+test,The police must write down what a witness tells them during an investigation,CRPC-161
+test,Statement made by a person just before dying,IEA-32
+test,Can my lawyer be forced to reveal what I told him?,IEA-126 IEA-129
+test,Can a wife be made to disclose what her husband told her privately?,IEA-122
+test,When does the court ask a handwriting or fingerprint specialist?,IEA-45
+test,Is one witness enough to prove a fact?,IEA-134
+test,Nobody has heard from a man for seven years. Is he presumed dead?,IEA-108
+test,What is a promissory note?,NIA-4
+test,What is a cheque?,NIA-6
+test,Can a company director be punished when the company's cheque bounces?,NIA-141
+test,The amount in words and the amount in numbers do not match on a cheque,NIA-18
+test,How long must a couple wait after the wedding before asking for divorce?,HMA-14
+test,Reasons a Hindu wife can ask the court to end her marriage,HMA-13
+test,Who gets the children after a Hindu couple separates?,HMA-26
+test,Monthly support from my ex-husband after a Hindu divorce,HMA-25
+test,My wife left home for no good reason and I want her to come back,HMA-9 IDA-32
+test,Christian husband and wife both agree to divorce,IDA-10A
+test,A car hit me and drove off. Can I get compensation?,MVA-161 MVA-166
+test,Penalty for not wearing a seat belt,MVA-194B
+test,I let my friend drive my car but he has no licence,MVA-5 MVA-180
+test,Fine for not giving way to an ambulance,MVA-194E
+test,Will I be in trouble for helping a road accident victim?,MVA-134A
+test,A 16 year old was caught driving. Are the parents punished?,MVA-199A
+test,Is it compulsory to insure my vehicle?,MVA-146 MVA-196
+test,Can three people ride on one motorcycle?,MVA-128 MVA-194C
+test,Challenge a civil court decision in a higher court,CPC-96
+test,Can a woman be put in jail for not paying money ordered by a civil court?,CPC-56
+test,Ask the court to be told before any order is passed against me in a civil case,CPC-148A
+test,How to lose weight quickly,
+test,Explain how photosynthesis works,
+test,Cheap flights from Mumbai to Dubai,
+test,Who is the president of France?,
+test,Suggest a good movie for the weekend,
