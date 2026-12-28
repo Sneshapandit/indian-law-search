@@ -1,10 +1,10 @@
 import streamlit as st
 
 from lawsearch.data import ACTS, REPLACED_BY, load_sections
-from lawsearch.search import Embedder, LawSearch, load_vectors
+from lawsearch.search import Embedder, LawSearch, Reranker, load_vectors
 
-MIN_SIMILARITY = 0.6
-METHODS = {"Hybrid": "hybrid", "Meaning": "semantic", "Keywords": "keyword"}
+MIN_SIMILARITY = 0.573
+METHODS = {"Best match": "reranked", "Meaning": "semantic", "Keywords": "keyword", "Meaning and keywords": "hybrid"}
 EXAMPLES = [
     "My cheque bounced",
     "How long can the police hold me before taking me to a judge?",
@@ -17,7 +17,7 @@ st.set_page_config(page_title="Indian Law Search", page_icon="⚖️", layout="c
 
 @st.cache_resource(show_spinner="Loading the Acts and the search model...")
 def load_engine():
-    return LawSearch(load_sections(), embedder=Embedder(), vectors=load_vectors())
+    return LawSearch(load_sections(), embedder=Embedder(), vectors=load_vectors(), reranker=Reranker())
 
 
 def use_example(question):
