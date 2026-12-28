@@ -4,7 +4,7 @@ Describe a situation in everyday words and find the matching sections across eig
 
 **Live app:** https://indian-law-search.streamlit.app
 
-"My cheque bounced" finds section 138 of the Negotiable Instruments Act, even though the law says "dishonour of cheque for insufficiency of funds".
+For example, "The bank returned my cheque because there was not enough money" finds section 138 of the Negotiable Instruments Act, "Dishonour of cheque for insufficiency, etc., of funds in the account".
 
 > **For learning, not legal advice.** The text was collected in 2021 and may miss later amendments. The app marks sections of the IPC, CrPC and Evidence Act, which were replaced on 1 July 2024.
 
@@ -63,6 +63,7 @@ python -m evaluation.evaluate     # score the search methods
 
 ## Limits
 
+- Full sentences work better than short phrases. "My cheque bounced" puts the definition of a cheque first instead of section 138.
 - The test set is small, and I wrote and labelled it myself. A lawyer might accept other sections as correct.
 - It covers eight Acts and no court judgments.
 - It finds sections. It does not explain them or apply them to a case.

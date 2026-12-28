@@ -6,9 +6,9 @@ from lawsearch.search import Embedder, LawSearch, Reranker, load_vectors
 MIN_SIMILARITY = 0.573
 METHODS = {"Best match": "reranked", "Meaning": "semantic", "Keywords": "keyword", "Meaning and keywords": "hybrid"}
 EXAMPLES = [
-    "My cheque bounced",
+    "The bank returned my cheque because there was not enough money",
     "How long can the police hold me before taking me to a judge?",
-    "Someone is spreading lies about me",
+    "Fine for not giving way to an ambulance",
     "section 420 IPC",
 ]
 
@@ -41,9 +41,10 @@ engine = load_engine()
 st.title("Indian Law Search")
 st.write(f"Describe a situation in everyday words and find the matching sections across {len(ACTS)} Indian Acts.")
 
-question = st.text_input("Your question", key="question", placeholder="For example: my landlord entered my house")
-for column, example in zip(st.columns(len(EXAMPLES)), EXAMPLES):
-    column.button(example, on_click=use_example, args=(example,), use_container_width=True)
+question = st.text_input("Your question", key="question", placeholder="Describe what happened in a full sentence")
+columns = st.columns(2)
+for position, example in enumerate(EXAMPLES):
+    columns[position % 2].button(example, on_click=use_example, args=(example,), use_container_width=True)
 
 with st.sidebar:
     st.header("Options")
