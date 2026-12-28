@@ -22,6 +22,11 @@ class FakeEmbedder:
         return self._embed(text)
 
 
+class FakeReranker:
+    def scores(self, query, texts):
+        return [sum(word in text.lower() for word in query.lower().split()) for text in texts]
+
+
 SECTIONS = [
     Section("NIA", "138", "Dishonour of cheque", "A cheque returned by the bank unpaid."),
     Section("IPC", "379", "Punishment for theft", "Whoever commits theft shall be punished."),
@@ -33,10 +38,10 @@ SECTIONS = [
 
 @pytest.fixture
 def engine():
-    return LawSearch(SECTIONS, embedder=FakeEmbedder())
+    return LawSearch(SECTIONS, embedder=FakeEmbedder(), reranker=FakeReranker())
 
 
-@pytest.mark.parametrize("method", ["keyword", "semantic", "hybrid"])
+@pytest.mark.parametrize("method", ["keyword", "semantic", "hybrid", "reranked"])
 def test_finds_the_matching_section(engine, method):
     assert engine.search("my cheque came back from the bank", method)[0].section.id == "NIA-138"
 

@@ -9,10 +9,12 @@ from lawsearch.data import ACTS, Section
 
 INDEX_FILE = Path(__file__).resolve().parent.parent / "index" / "embeddings.npz"
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
+RERANKER_NAME = "Xenova/ms-marco-MiniLM-L-6-v2"
 CHUNK_WORDS = 180
 CHUNK_OVERLAP = 40
 RRF_K = 60
 CANDIDATES = 50
+RERANK_CANDIDATES = {"semantic": 25, "keyword": 10}
 
 STOPWORDS = set(
     "a an and any are as at be been by can do does for from has have he her his how i if in is it its me my "
@@ -92,10 +94,21 @@ class Embedder:
         return np.array(next(iter(self.model.query_embed(text))), dtype="float32")
 
 
+class Reranker:
+    def __init__(self, model_name=RERANKER_NAME):
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+        self.model = TextCrossEncoder(model_name)
+
+    def scores(self, query, texts):
+        return list(self.model.rerank(query, texts))
+
+
 class LawSearch:
-    def __init__(self, sections, embedder=None, vectors=None):
+    def __init__(self, sections, embedder=None, vectors=None, reranker=None):
         self.sections = sections
         self.embedder = embedder
+        self.reranker = reranker
         self.chunks = []
         self.owner = []
         for position, section in enumerate(sections):
@@ -112,7 +125,7 @@ class LawSearch:
 
     def passage(self, index):
         section = self.sections[self.owner[index]]
-        return f"{section.title}. {self.chunks[index]}"
+        return f"{ACTS[section.act]}. {section.title}. {self.chunks[index]}"
 
     def _best_per_section(self, chunk_scores, allowed):
         """Score each section by its best chunk."""
@@ -140,6 +153,9 @@ class LawSearch:
         if not query:
             return []
 
+        if method == "reranked":
+            return self._reranked(query, allowed, top_k)
+
         rankings = []
         if method in ("keyword", "hybrid"):
             rankings.append(self._best_per_section(self.keyword_scores(query), allowed))
@@ -160,6 +176,20 @@ class LawSearch:
             index = next(ranking[position][1] for ranking in reversed(rankings) if position in ranking)
             results.append(Result(self.sections[position], combined[position], self.chunks[index]))
         return results
+
+    def _reranked(self, query, allowed, top_k):
+        """Collect candidates from both searches, then score each one against the question."""
+        candidates = {}
+        for name, scores in (("semantic", self.semantic_scores(query)), ("keyword", self.keyword_scores(query))):
+            ranking = self._best_per_section(scores, allowed)
+            for position in list(ranking)[: RERANK_CANDIDATES[name]]:
+                candidates.setdefault(position, ranking[position][1])
+        if not candidates:
+            return []
+        scores = self.reranker.scores(query, [self.passage(index) for index in candidates.values()])
+        scored = sorted(zip(scores, candidates.items()), key=lambda item: -item[0])[:top_k]
+        return [Result(self.sections[position], float(score), self.chunks[index])
+                for score, (position, index) in scored]
 
     def lookup(self, query, acts=None):
         """Find sections by number, for queries such as "section 420 IPC"."""
