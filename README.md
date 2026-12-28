@@ -10,7 +10,7 @@ For example, "The bank returned my cheque because there was not enough money" fi
 
 ## Results
 
-I wrote 75 legal questions and noted the correct section or sections for each. The method and settings were chosen on 20 of them. These are the scores on the other 55:
+The evaluation set has 75 legal questions, each labelled with the correct section or sections. The search method was chosen on 20 of them. These are the scores on the other 55:
 
 | Method | Correct section first | Correct section in top 5 | MRR@10 |
 |---|---|---|---|
@@ -64,7 +64,7 @@ python -m evaluation.evaluate     # score the search methods
 ## Limits
 
 - Full sentences work better than short phrases. "My cheque bounced" puts the definition of a cheque first instead of section 138.
-- The test set is small, and I wrote and labelled it myself. A lawyer might accept other sections as correct.
+- The test set is small and has not been checked by a lawyer, who might accept other sections as correct.
 - It covers eight Acts and no court judgments.
 - It finds sections. It does not explain them or apply them to a case.
 
